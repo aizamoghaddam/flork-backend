@@ -38,7 +38,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'accounts.apps.AccountsConfig',
-    'blogs.apps.BlogsConfig'
+    'blogs.apps.BlogsConfig',
+    'team.apps.TeamConfig',
+    'about.apps.AboutConfig',
+    'contact.apps.ContactConfig',
     'rest_framework',
     'drf_spectacular',
     'rest_framework.authtoken',
@@ -81,8 +84,15 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+    },
+
+    'secondary' : {
+        'ENGINE' : 'django.db.backends.sqlite3',
+        'NAME' : BASE_DIR / 'second.sqlite3'
     }
 }
+
+DATABASE_ROUTERS = ['flork.database_router.ExtraDBRouter']
 
 
 # Password validation
@@ -137,6 +147,10 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated',
     ],
 }
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 
 SPECTACULAR_SETTINGS = {
     'TITLE' : 'flork.ir api',
