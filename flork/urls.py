@@ -9,7 +9,9 @@ urlpatterns = [
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
     path('accounts/', include('accounts.urls', namespace='accounts')),
-    path('blogs/', include('blogs.urls', namespace='blogs'))
+    path('blogs/', include('blogs.urls', namespace='blogs')),
+    path('team/', include('team.urls', namespace='team')),
+    path('contact/', include('contact.urls', namespace='contact'))
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 
