@@ -11,7 +11,8 @@ urlpatterns = [
     path('accounts/', include('accounts.urls', namespace='accounts')),
     path('blogs/', include('blogs.urls', namespace='blogs')),
     path('team/', include('team.urls', namespace='team')),
-    path('contact/', include('contact.urls', namespace='contact'))
+    path('contact/', include('contact.urls', namespace='contact')),
+    path('about/', include('about.urls', namespace='about'))
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 
