@@ -7,7 +7,7 @@ from rest_framework import permissions
 class AboutCLView(generics.ListCreateAPIView):
     queryset = AboutContent.objects.all()
     serializer_class = AboutSerializers
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [permissions.IsAdminUser]
 
 
 
