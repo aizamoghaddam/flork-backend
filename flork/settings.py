@@ -186,6 +186,10 @@ SITE_DESCRIPTION = 'وبسایت رسمی فلورک'
 SITE_TITLE = "Flork.ir Backend API"
 
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://flork.ir",
+    "https://www.flork.ir",
+]
 
 # STATIC_ROOT = BASE_DIR / "staticfiles"
 # STATICFILES_DIRS = [
