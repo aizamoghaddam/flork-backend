@@ -81,17 +81,38 @@ WSGI_APPLICATION = 'flork.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     },
+#
+#     'secondary' : {
+#         'ENGINE' : 'django.db.backends.sqlite3',
+#         'NAME' : BASE_DIR / 'second.sqlite3'
+#     }
+# }
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'main_db',
+        'USER': 'main_user',
+        'PASSWORD': 'aiza0062218',
+        'HOST': 'localhost',
+        'PORT': '5432',
     },
 
-    'secondary' : {
-        'ENGINE' : 'django.db.backends.sqlite3',
-        'NAME' : BASE_DIR / 'second.sqlite3'
+    'secondary': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'secondary_db',
+        'USER': 'secondary_user',
+        'PASSWORD': 'aiza0062218',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
+
 
 DATABASE_ROUTERS = ['flork.database_router.ExtraDBRouter']
 
