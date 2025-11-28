@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-hg4p_7na89mm+*jou-7h9sukov+mo$=bdwr@jymnj&g%^i5y+^
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['flork.ir']
 
 
 # Application definition
@@ -48,6 +48,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -162,3 +163,12 @@ SITE_NAME = 'FLORK IR'
 SITE_DESCRIPTION = 'وبسایت رسمی فلورک'
 
 SITE_TITLE = "Flork.ir Backend API"
+
+
+
+# STATIC_ROOT = BASE_DIR / "staticfiles"
+# STATICFILES_DIRS = [
+#     os.path.join(BASE_DIR, 'static'),
+# ]
+#
+# STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
