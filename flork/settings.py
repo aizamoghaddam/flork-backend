@@ -23,9 +23,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-hg4p_7na89mm+*jou-7h9sukov+mo$=bdwr@jymnj&g%^i5y+^'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['flork.ir']
+ALLOWED_HOSTS = ['api.flork.ir',
+                 "localhost",
+]
 
 
 # Application definition
@@ -45,9 +47,11 @@ INSTALLED_APPS = [
     'rest_framework',
     'drf_spectacular',
     'rest_framework.authtoken',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -57,6 +61,15 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+
+CORS_ALLOWED_ORIGINS = [
+    "https://flork.ir",          # فرانت اصلی
+    "https://www.flork.ir",      # اگر www خواستی
+    "http://localhost:3000",     # فرانت دولوپر
+    "http://127.0.0.1:3000",     # اگر از 127 استفاده کنه
+]
+
 
 ROOT_URLCONF = 'flork.urls'
 
