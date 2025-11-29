@@ -1,2 +1,44 @@
 بخش اکانتس رو باید ادامه ش رو بری فعلا فقط رجیستر رو زدی الان دیگه دستتته فردا کامل میکنی این اپو
 برو رو بلاگ کار کن حالا اکانتس دیگه تموم شد
+
+
+
+
+✔ اما یک روش وجود داره:
+با جاوااسکریپت توی کنسول مرورگر می‌تونی توکن بفرستی 🔥
+
+این روش فقط برای ادمین جواب می‌ده.
+
+توی مرورگر خودت صفحه رو باز کن، F12 بزن
+
+بعد در Console اینو بنویس:
+
+fetch("https://api.flork.ir/api/docs/", {
+    headers: {
+        "Authorization": "Token b21740e0cd0588aaa417e7c4fd54e355d682f530"
+    }
+})
+.then(r => r.text())
+.then(console.log)
+
+
+اینجوری:
+
+توکن می‌ره
+
+middleware تشخیص می‌ده ادمینی
+
+Swagger رو می‌بینی (خروجی HTML در console چاپ می‌شه)
+
+اگه بخوای مثل صفحه واقعی باز بشه هم می‌تونی:
+
+fetch("https://api.flork.ir/api/docs/", {
+    headers: {
+        "Authorization": "Token XXXXXXXXXXXXXXXXXX"
+    }
+}).then(r => r.text()).then(html => {
+    document.write(html);
+});
+
+
+این Swagger را در همان تب مرورگر به‌صورت کامل رندر می‌کند 😎
