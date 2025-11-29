@@ -64,11 +64,12 @@ MIDDLEWARE = [
 
 
 CORS_ALLOWED_ORIGINS = [
-    "https://flork.ir",          # فرانت اصلی
-    "https://www.flork.ir",      # اگر www خواستی
-    "http://localhost:3000",     # فرانت دولوپر
-    "http://127.0.0.1:3000",     # اگر از 127 استفاده کنه
+    "https://flork.ir",
+    "https://www.flork.ir",
 ]
+
+
+MIDDLEWARE.insert(0, "core.middlewares.flexible_api.StrictApiAccessMiddleware")
 
 
 ROOT_URLCONF = 'flork.urls'
