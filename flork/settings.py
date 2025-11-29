@@ -23,11 +23,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-hg4p_7na89mm+*jou-7h9sukov+mo$=bdwr@jymnj&g%^i5y+^'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
-ALLOWED_HOSTS = ['api.flork.ir',
-                 "localhost",
-]
+# ALLOWED_HOSTS = ['api.flork.ir',
+#                  "localhost",
+# ]
 
 
 # Application definition
@@ -47,11 +47,9 @@ INSTALLED_APPS = [
     'rest_framework',
     'drf_spectacular',
     'rest_framework.authtoken',
-    'corsheaders',
 ]
 
 MIDDLEWARE = [
-    "corsheaders.middleware.CorsMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -69,7 +67,6 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 
-MIDDLEWARE.insert(0, "flork.middlewares.flexible_api.StrictApiAccessMiddleware")
 
 
 ROOT_URLCONF = 'flork.urls'
@@ -193,10 +190,6 @@ MEDIA_ROOT = BASE_DIR / 'media'
 SPECTACULAR_SETTINGS = {
     'TITLE' : 'flork.ir api',
     'DESCRIPTION' : 'مستندات وبسایت فلورک دات آی آر',
-    "SERVE_INCLUDE_SCHEMA": False,
-    "AUTHENTICATION_WHITELIST": [
-        "rest_framework.authentication.TokenAuthentication",
-    ],
 }
 
 SITE_NAME = 'FLORK IR'
