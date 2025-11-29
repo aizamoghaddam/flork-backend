@@ -128,6 +128,8 @@ DATABASES = {
 }
 
 
+
+
 DATABASE_ROUTERS = ['flork.database_router.ExtraDBRouter']
 
 
@@ -190,7 +192,11 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 SPECTACULAR_SETTINGS = {
     'TITLE' : 'flork.ir api',
-    'DESCRIPTION' : 'مستندات وبسایت فلورک دات آی آر'
+    'DESCRIPTION' : 'مستندات وبسایت فلورک دات آی آر',
+    "SERVE_INCLUDE_SCHEMA": False,
+    "AUTHENTICATION_WHITELIST": [
+        "rest_framework.authentication.TokenAuthentication",
+    ],
 }
 
 SITE_NAME = 'FLORK IR'
