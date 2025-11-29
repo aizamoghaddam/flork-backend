@@ -69,7 +69,7 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 
-MIDDLEWARE.insert(0, "core.middlewares.flexible_api.StrictApiAccessMiddleware")
+MIDDLEWARE.insert(0, "flork.middlewares.flexible_api.StrictApiAccessMiddleware")
 
 
 ROOT_URLCONF = 'flork.urls'
