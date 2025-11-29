@@ -200,8 +200,8 @@ SITE_TITLE = "Flork.ir Backend API"
 
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://flork.ir",
-    "https://www.flork.ir",
+    "https://api.flork.ir",
+    "https://www.api.flork.ir",
 ]
 
 # STATIC_ROOT = BASE_DIR / "staticfiles"
