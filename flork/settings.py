@@ -25,9 +25,8 @@ SECRET_KEY = 'django-insecure-hg4p_7na89mm+*jou-7h9sukov+mo$=bdwr@jymnj&g%^i5y+^
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-# ALLOWED_HOSTS = ['api.flork.ir',
-#                  "localhost",
-# ]
+ALLOWED_HOSTS = ['api.flork.ir',
+]
 
 
 # Application definition
