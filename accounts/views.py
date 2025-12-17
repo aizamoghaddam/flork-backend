@@ -19,6 +19,7 @@ class UserRegister(generics.CreateAPIView):
 
 class UserLogin(APIView):
     permission_classes = [permissions.AllowAny]
+    serializer_class = UserLoginSerializer 
     def post(self, request):
         serializer = UserLoginSerializer(data=request.data)
 

@@ -23,9 +23,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-hg4p_7na89mm+*jou-7h9sukov+mo$=bdwr@jymnj&g%^i5y+^'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['api.flork.ir',
+ALLOWED_HOSTS = ['flork.ir',
+'www.flork.ir',
+'api.flork.ir'
 ]
 
 
@@ -49,8 +51,9 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
-    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "flork.middleware.AllowlistOriginMiddleware",
     'django.middleware.security.SecurityMiddleware',
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -63,6 +66,11 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     "https://flork.ir",
     "https://www.flork.ir",
+    "http://localhost:3000",
+    "http://localhost",
+    "http://127.0.0.1",
+    "http://127.0.0.1:3000",
+
 ]
 
 
@@ -180,7 +188,13 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
+
 }
+
+REST_FRAMEWORK['DEFAULT_RENDERER_CLASSES'] = (
+    'rest_framework.renderers.JSONRenderer',
+)
+
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -203,7 +217,12 @@ CSRF_TRUSTED_ORIGINS = [
     "https://www.api.flork.ir",
 ]
 
-# STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 # STATICFILES_DIRS = [
 #     os.path.join(BASE_DIR, 'static'),
 # ]
