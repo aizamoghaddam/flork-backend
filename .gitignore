@@ -8,3 +8,8 @@ blogs/migrations
 contact/migrations
 team/migrations
 #flork/__pycache__/middleware.cpython-313.pyc
+.idea
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
