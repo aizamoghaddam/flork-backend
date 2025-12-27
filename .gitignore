@@ -3,3 +3,8 @@ accounts/migrations/
 main.py
 db.sqlite3
 یادداشت
+about/migrations
+blogs/migrations
+contact/migrations
+team/migrations
+#flork/__pycache__/middleware.cpython-313.pyc
