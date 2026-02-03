@@ -26,13 +26,14 @@ class UserLogin(APIView):
         if serializer.is_valid():
             user = serializer.validated_data['user']
 
-            token, created = Token.objects.get_or_create(user=user)
-
-            return Response({
-                'token':  token.key,
-                'username' : user.username,
-                'message' : 'login successful.'
-            }, status=status.HTTP_200_OK)
+            # token, created = Token.objects.get_or_create(user=user)
+            #
+            # return Response({
+            #     'token':  token.key,
+            #     'username' : user.username,
+            #     'message' : 'login successful.'
+            # } ,
+            # status=status.HTTP_200_OK)
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
